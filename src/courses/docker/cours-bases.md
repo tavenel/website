@@ -1,5 +1,5 @@
 ---
-license: © 2025 Tom Avenel under 󰵫  BY-SA 4.0
+license: © 2026 Tom Avenel under 󰵫  BY-SA 4.0
 title: Docker et docker-compose
 layout: '@layouts/CoursePartLayout.astro'
 tags:
@@ -32,6 +32,7 @@ root((Docker 🐳))
   Volumes
     Volumes nommés
     Bind mounts
+    tmpfs
 
   Orchestrateurs
     Multi-conteneurs
@@ -193,6 +194,11 @@ Un conteneur ne tourne qu'un seul processus 🏗️
 
 - Une stack applicative va être découpée en plusieurs conteneurs 🧩
 - Exemple `LAMP` : 1 `Apache`, 1 `MySQL` 🏗️
+
+---
+
+> Google, 2014 : 2 milliards de conteneurs lancés par semaine 📊
+> En 2025, 92% des entreprises de l'IT utilisent _Docker_ (d'après : <https://www.docker.com/blog/2025-docker-state-of-app-dev/> ).
 
 ---
 
@@ -438,12 +444,6 @@ Exemples de `cgroups` classiques : 🏗️
 
 ---
 
-## 🛠️ Commandes de base de Docker®
-
-Voir la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
-
----
-
 ## 💾 Persistance des données
 
 - Les **conteneurs sont éphémères** ⚠️
@@ -561,6 +561,22 @@ docker run -v /data/app:/app nginx
 
 ---
 
+### Volume temporaire en mémoire
+
+Un `tmpfs` permet de stocker des données temporaires en mémoire.
+
+Exemple :
+
+```bash
+docker run \
+  --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+  mon-app
+```
+
+Les données disparaissent lorsque le conteneur est arrêté ou supprimé.
+
+---
+
 ### 🔄 Partage de données entre conteneurs
 
 Pour partager des données entre conteneurs, il suffit de monter le même volume nommé dans différents conteneurs :
@@ -573,13 +589,30 @@ docker run -v mon_volume:/pont_de_montage_conteneur_2 conteneur_image
 
 ---
 
-### 📦 Utilisation des volumes depuis les commandes Docker®
-
-Voir la section sur les volumes de la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet). 🔗
+## 🌐 Gestion et configuration du réseau
 
 ---
 
-## 🌐 Gestion et configuration du réseau
+### Concevoir une architecture réseau
+
+Un réseau Docker ne sert pas uniquement à permettre la communication entre conteneurs mais constitue également un mécanisme de segmentation.
+
+Exemple :
+
+```text
+                  INTERNET
+                     |
+                     |
+              [Reverse Proxy]
+                     |
+              Réseau frontend
+                     |
+               [Application]
+                     |
+              Réseau backend
+                     |
+                 [Database]
+```
 
 ---
 
@@ -608,8 +641,9 @@ Voir la section sur les volumes de la [cheatsheet sur Docker®](https://www.aven
 
 ---
 
-### 🌉 Driver `bridge`
+### 🌉 Driver `bridge` - communication interconteneurs
 
+- Sur un réseau bridge créé par l'utilisateur, Docker fournit une résolution DNS intégrée : les conteneurs peuvent communiquer par leur nom de service ou leur alias réseau.
 - Réseau privé interne à l'hôte
 - Interconnexion des conteneurs sur le même bridge mais pas d'accès depuis l'extérieur 🌐
 - NAT entre conteneurs et extérieur
@@ -631,6 +665,10 @@ docker network create mynet
 docker run --network mynet --name web nginx
 docker run --network mynet busybox ping web
 ```
+
+:::warn
+On utilise les noms des services plutôt que leurs adresses IP, car les adresses peuvent changer lors de la recréation des conteneurs.
+:::
 
 ```mermaid
 flowchart LR
@@ -668,12 +706,29 @@ Pour accéder à un conteneur depuis l'hôte :
 - Accéder à une application web
 - Fournir une API
 
+Il faut distinguer trois mécanismes :
+
+- `EXPOSE` : **métadonnée** du Dockerfile indiquant le port utilisé par l'application (pas de configuration réseau automatique).
+- `-p` : publication d'un port du conteneur sur une interface de l'hôte.
+- `--network` : rattachement du conteneur à un réseau.
+
 ```bash
 docker run -p 8080:80 nginx
 ```
 
 - `8080` : port de l'hôte
 - `80` : port du conteneur
+- L'application est alors accessible via le port 8080 **de l'hôte**.
+
+Par défaut, la publication peut rendre le service accessible depuis toutes les interfaces réseau de l'hôte. Pour limiter l'exposition à la machine locale :
+
+```bash
+docker run -p 127.0.0.1:8080:80 nginx
+```
+
+:::warn
+Cette différence est importante pour la sécurité. Un service qui ne doit pas être accessible depuis l'extérieur ne devrait pas être publié inutilement.
+:::
 
 ---
 
@@ -739,6 +794,40 @@ Un driver overlay nécessite un orchestrateur de conteneurs comme `Docker Swarm`
 | `overlay` | Clusters / Swarm            |
 | `macvlan`  | IP du réseau physique       |
 | `ipvlan`  | Partage de l'adresse MAC       |
+
+---
+
+### Communication avec les services de l'hôte
+
+Un problème fréquent consiste à vouloir accéder depuis un conteneur à un service exécuté sur l'hôte (ex: BDD non conteneurisée).
+
+Le nom `localhost` ou `127.0.0.1` désigne toujours la machine correspondant au namespace réseau du processus.
+
+Dans un conteneur, `localhost` désigne donc le conteneur lui-même.
+
+Pour accéder à l'hôte, plusieurs solutions existent selon la plateforme.
+
+Avec Docker Desktop, le nom suivant est généralement disponible :
+
+```text
+host.docker.internal
+```
+
+Sur Linux, il est possible de déclarer un alias :
+
+```bash
+docker run \
+  --add-host=host.docker.internal:host-gateway \
+  mon-app
+```
+
+L'application peut ensuite utiliser :
+
+```text
+host.docker.internal
+```
+
+Attention : le service de l'hôte doit également écouter sur une interface accessible depuis le conteneur et son pare-feu doit autoriser la communication.
 
 ---
 
@@ -913,12 +1002,6 @@ S2L2 --> FS
 
 ---
 
-### 🛠️ Instructions standards Dockerfile
-
-Voir la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
-
----
-
 ## BuildKit et `buildx`
 
 - **BuildKit** : nouveau moteur moderne de build d'images Docker :
@@ -988,6 +1071,7 @@ Fonctionnalité payante qui permet de builder et d'exécuter des conteneurs dans
 - Un fichier `Yaml` configure les différents services (conteneurs) au sein d'une stack 📄
 - `Docker compose` gère les dépendances entre services : `depends_on` 🏗️
 - `Docker compose` configure également l'infrastructure Docker® basique : `network`, `volumes`, environnement, … 🏗️
+- Outil **déclaratif** : décrit un état souhaité, compare cette description à l'existant et effectue les opérations nécessaires.
 
 La stack complète est gérée depuis la CLI `docker compose` : création, démarrage des conteneurs, ...
 
@@ -1014,88 +1098,13 @@ En pratique, on utilise Docker pour séparer à la fois :
 
 ---
 
-> Google, 2014 : 2 milliards de conteneurs lancés par semaine 📊
-> En 2025, 92% des entreprises de l'IT utilisent _Docker_ (d'après : <https://www.docker.com/blog/2025-docker-state-of-app-dev/> ).
+## Docker et Kubernetes : deux niveaux complémentaires
 
----
-
-## 🛠️ Commandes de base de Docker compose®
-
-Voir la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
-
----
-
-# 🛠️ Quelques bonnes pratiques
-
----
-
-- Vérifier l'**image de base** `FROM` : 🛠️
-  - Image **officielle** ? **Reconnue** ? ✅
-  - Attention aux **registries** utilisées ⚠️
-  - **Layers optimisés** ? ✅
-  - Failles de **sécurité** ? Image **maintenue** ? 🔒
-  - Ne pas utiliser le tag `latest` mais **préciser un tag** avec numéro de version ou (mieux) directement le `digest` : `FROM NOM_IMAGE@sha256:…`. Voir : `docker manifest inspect NOM_IMAGE` et l'outil `dive`. 🔍
-  - **Tout** ce qui est dans l'image récupérée depuis `FROM` est hérité : `USER`, `WORKDIR`, `CMD`, …
-
----
-
-- Installation de paquets : `apt`, `apk`, `pip`, … : 📦
-  - **Versionner** les éléments à installer 🏷️
-  - **Vider les caches** (et `/var/cache`, …) 🗑️
-  - **Supprimer** tout paquet ou outil inutile 🗑️
-  - Éviter les outils de debug 🛠️
-  - **Mettre à jour** les images 🔄
-
----
-
-- Fichiers : 📄
-  - Utiliser le `.dockerignore` 📄
-  - Utiliser `COPY` (obligatoirement local) plutôt que `ADD` (sécurité) 📦
-  - Éviter le `COPY . .` 📦
-  - Utiliser un `WORKDIR` 📁
-
----
-
-- Créer un **utilisateur par défaut** et utiliser l'instruction `USER` (au moins pour le `CMD`) 👤
-- Push de l'image : registry _publique_ ou _privée_ ? 🌐
-- **Éviter les monolithes** : séparer BDD, backend, frontend, … 🏗️
-- Utiliser un multi-stage build si besoin 🏗️
-
----
-
-- Utiliser un **linter** : `docker run --rm -i hadolint/hadolint < Dockerfile` 🛠️
-- Attention aux **informations sensibles** (secrets, certificats, …) 🔒
-  - Utiliser des **variables** 📝
-  - Faire des scans de **vulnérabilités** : `Clair`, `Falco`, … 🔍
-
----
-
-- Monter les filesystems en **lecture seule** au maximum 📖
-- **Limiter les ressources** d'un conteneur (mémoire, CPU, taille des logs, …) 📏
-- Configurer les **logs** : compression, rotation (`max-size`) : [voir doc](https://docs.docker.com/config/containers/logging/) 📜
-  - Par conteneur : `--log-opt` 📜
-  - Globalement par config. du serveur : `daemon.json` 📜
-  - Les applications doivent écrire leurs logs sur la **console** (`stdout`, `stderr`). 📜
-- Ne pas tourner le serveur Docker en `root` (_expérimental_) ⚠️
-
----
-
-- Mettre à jour les langages de programmation et frameworks (_npm_, _[Java](https://medium.com/@sb.aravind/the-hidden-java-8-tax-in-your-kubernetes-bill-and-how-to-stop-paying-it-8b4f0ad83694)_, …)
-
----
-
-## 📦 Optimiser la taille des images Docker
-
-- Limiter le **nombre de couches** : chaque instruction `RUN`, `COPY` ou `ADD` ajoute un layer supplémentaire, combiner les commandes si possible : 📦
-  - `apt-get update && apt-get install -y … && rm -rf …` 📦
-- `apt-get` : 📦
-  - L'option `--no-install-recommends` de `apt-get install` permet de ne pas installer les dépendances optionnelles. 📦
-  - Supprimer `/var/lib/apt/lists/*` après avoir installé un package **dans le même layer** 📦
-- `apk` : 📦
-  - L'option `--no-cache` évite le cache de packets 📦
-- **Analysez** vos images, par exemple avec [dive](https://github.com/wagoodman/dive) 🔍
-- Docker utilise _UnionFS_ : ~retirer un fichier d'un layer précédent n'a **aucune influence** sur la taille de l'image~. 📦
-- Utiliser _Docker Slim_ pour réduire drastiquement la taille des images déjà buildées
+- Docker permet de construire et d'exécuter des conteneurs.
+- Docker Compose facilite la gestion d'applications multi-conteneurs sur un environnement Docker.
+- Lorsque l'infrastructure doit être distribuée sur plusieurs machines, l'orchestration devient nécessaire : on utilise alors un véritable orchestrateur (aujourd'hui Kubernetes)
+- Kubernetes ne remplace pas le travail de conception des images, leur sécurisation ou leur optimisation.
+- Les compétences acquises sur Docker restent donc indispensables dans un environnement Kubernetes.
 
 ---
 
@@ -1207,6 +1216,9 @@ mon_application
 - [Vidéo : 100+ Docker concepts you should know (8')](https://www.youtube.com/watch?v=rIrNIzy6U_g)
 - [Livre : Bootstrapping Microservices with Docker, Kubernetes, and Terraform](https://www.manning.com/books/bootstrapping-microservices-with-docker-kubernetes-and-terraform)
 - Livre : <https://docker-handbook.farhan.dev/>
+- Image best practices : <https://docs.docker.com/build/building/best-practices/>
+- Docker Engine security : <https://docs.docker.com/engine/security/>
+- Compose production : <https://docs.docker.com/compose/how-tos/production/>
 
 ---
 

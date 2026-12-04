@@ -2,7 +2,10 @@
 import Layout from '@layouts/CourseLayout.astro';
 import Chapter from '@components/Chapter.astro';
 
-import { Content } from '@courses/docker/cours.md';
+import { Content as Base } from '@courses/docker/cours-bases.md';
+import { Content as Exploitation } from '@courses/docker/cours-exploitation.md';
+import { Content as Dockerfile } from '@courses/docker/cours-dockerfile.md';
+import { Content as Secu } from '@courses/docker/cours-secu.md';
 
 const frontmatter = {
   license: "© 2025 Tom Avenel under 󰵫  BY-SA 4.0",
@@ -15,6 +18,9 @@ const frontmatter = {
 
 ---
 <Layout frontmatter={frontmatter} >
-	<Chapter> <Content />  </Chapter>
+	<Chapter> <Base />  </Chapter>
+	<Chapter> <Exploitation />  </Chapter>
+	<Chapter> <Dockerfile />  </Chapter>
+	<Chapter> <Secu />  </Chapter>
 </Layout>
 

@@ -1,6 +1,6 @@
 ---
 title: Projet Dockerisation d'un Projet Multi-Composants
-date: 2023 / 2024
+date: 2025 / 2026
 ---
 
 # Dockerisation d'un Projet Multi-Composants
@@ -20,14 +20,5 @@ De nombreux projets modernes sont constitués de plusieurs services interconnect
 - Créez les Dockerfile pour chaque composant en utilisant des builds multi-stage lorsque cela est nécessaire.
 - Créez un fichier `docker-compose.yml` pour orchestrer vos différents conteneurs
 - Testez chaque composant en s'assurant qu'ils fonctionnent comme prévu et vérifiez la communication entre les services.
-- Créez des fichiers de ressources `k8s` / `podman` pour un déploiement en production.
-- (Optionel) créez une chart `Helm` pour gérer de manière unifiée toute votre stack applicative dans k8s.
-
-## Legal
-
-- © 2025 Tom Avenel under CC  BY-SA 4.0
-- Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries. Docker, Inc. and other parties may also have trademark rights in other terms used herein.
-- K8s® is a registered trademark of The Linux Foundation in the United States and/or other countries.
-- Podman® is a registered trademark of The Linux Foundation in the United States and/or other countries.
-- Helm® is a registered trademark of The Linux Foundation in the United States and/or other countries.
+- Créez des manifestes de ressources Kubernetes pour un déploiement en production.
 

@@ -763,6 +763,9 @@ docker compose watch
 - `depends_on` permet de dire que le conteneur dépend d'un autre conteneur
 - `ports` : permet de définir les ports disponibles entre la machine host et le conteneur
 - `provider` : utilise un *Provider* et non une image Docker pour ce service. Voir : <https://docs.docker.com/compose/how-tos/provider-services/>
+- `profils` : permet de définir un service optionnel : `docker compose --profile dev up`
+- `configs` : distribution de fichiers de configuration non sensibles.
+- `secrets` : distribution de données sensibles accessible dans le conteneur sous `/run/secrets/mon_secret`
 
 ## Models
 
