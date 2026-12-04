@@ -1,0 +1,22 @@
+title: "Docker Avancé"
+slug: "esgi/b3/docker-avance"
+objectives:
+details:
+  - "Prérequis : Connaissances de base sur Docker et Docker compose"
+  - "Module de 9H"
+  - "Évaluation par projet"
+next:
+  - docker
+  - kubernetes
+chapters:
+  - docker/cours/docker-cours-bases
+  - docker/cours/docker-cours-dockerfile
+  - docker/cours/docker-cours-exploitation
+  - docker/cours/docker-cours-secu
+  - k8s/k8s-cours-mini
+  - docker/tp-buildkit
+  - k8s/tp-k8s-intro
+  - k8s/tp-k8s-appli
+  - docker/docker-projet-prod
+  - docker/docker-cheatsheet
+  - k8s/k8s-cours-cheatsheet

@@ -6,7 +6,6 @@ tags:
 type: cours
 sidebar:
   order: 2
-description: Docker et docker-compose
 ---
 ```mermaid
 mindmap

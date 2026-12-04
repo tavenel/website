@@ -15,7 +15,6 @@ license: © 2026 Tom Avenel under 󰵫  BY-SA 4.0
 - **Image légère** : ✅ < 100 MB, ❌ > 1GB 🏷️
 - **Démarrage rapide** : ✅ < min, ❌ > 5 min ⏱️
 - **Réplicable** : _Stateless_ (sans état) autant que possible, utiliser des `PVC` pour l'état, déléguer à des services (_DBaaS_, …) 🔄
-- Voir le [cours Docker](/docker/cours) pour plus d'information. 📚
 
 ---
 
