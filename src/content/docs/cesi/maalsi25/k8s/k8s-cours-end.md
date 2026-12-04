@@ -3,7 +3,7 @@ title: Bonnes pratiques
 description: Bonnes pratiques
 type: cours
 sidebar:
-  order: 13
+  order: 12
 tags:
 - docker
 - kubernetes

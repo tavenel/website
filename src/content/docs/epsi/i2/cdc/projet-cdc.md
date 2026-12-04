@@ -3,7 +3,7 @@ title: Rédaction intégrale d'un cahier des charges
 description: Rédaction intégrale d'un cahier des charges
 type: projet
 sidebar:
-  order: 7
+  order: 8
 date: 2024 / 2025
 ---
 # Présentation de l'exercice

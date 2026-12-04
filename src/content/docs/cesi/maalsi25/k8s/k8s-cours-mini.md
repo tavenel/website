@@ -3,7 +3,7 @@ title: Résumé Kubernetes basique
 description: Résumé Kubernetes basique
 type: cours
 sidebar:
-  order: 10
+  order: 9
 tags:
 - docker
 - kubernetes

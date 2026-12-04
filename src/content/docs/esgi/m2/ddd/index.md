@@ -10,8 +10,8 @@ icon: book
 
 ## Chapitres
 
-- [ddd](./ddd)
-- [tactiques](./tactiques)
+- [cours-ddd](./cours-ddd)
+- [cours-ddd-tactiques](./cours-ddd-tactiques)
 - [team-topologies](./team-topologies)
 - [cours-bdd](./cours-bdd)
 - [cours-hexagonal](./cours-hexagonal)

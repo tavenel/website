@@ -3,7 +3,7 @@ title: Diagrammes de Cas d'Utilisation et de Séquence
 description: Diagrammes de Cas d'Utilisation et de Séquence
 type: cours
 sidebar:
-  order: 3
+  order: 4
 tags:
 - projet
 - uml

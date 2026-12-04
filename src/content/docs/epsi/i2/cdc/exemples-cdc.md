@@ -3,7 +3,7 @@ title: Exemples de cahiers des charges
 description: Exemples de cahiers des charges
 type: cours
 sidebar:
-  order: 4
+  order: 2
 ---
 - Devis vers facture, CDC fonctionnel : [pdf](/cours/cdc/dvf_fonctionnel.pdf)
 - Devis vers facture, CDC technique : [pdf](/cours/cdc/dvf_technique.pdf)

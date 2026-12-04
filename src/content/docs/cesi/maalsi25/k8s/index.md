@@ -17,7 +17,6 @@ icon: book
 - [k8s-cours-storage](./k8s-cours-storage)
 - [k8s-cours-pods-advanced](./k8s-cours-pods-advanced)
 - [k8s-cours-extend](./k8s-cours-extend)
-- [k8s-cours-admin](./k8s-cours-admin)
 - [k8s-cours-tools](./k8s-cours-tools)
 - [k8s-cours-mini](./k8s-cours-mini)
 - [k8s-cours-sequence](./k8s-cours-sequence)

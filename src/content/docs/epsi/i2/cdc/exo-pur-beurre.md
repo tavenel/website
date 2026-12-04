@@ -3,7 +3,7 @@ title: Projet Pur Beurre
 description: Projet Pur Beurre
 type: exo
 sidebar:
-  order: 5
+  order: 3
 ---
 ## Contexte
 

@@ -1,5 +1,5 @@
 ---
-title: Le DevOps
+title: Cours sur le DevOps
 description: Le DevOps
 type: cours
 sidebar:
@@ -115,6 +115,21 @@ Le cycle de vie DevOps est un cycle continu allant des étapes de planification 
   - Maintient un état (_state_) des ressources déployées.
 
 ---
+
+- [The State of IaC 2025 (Firefly)](https://www.firefly.ai/state-of-iac-2025) rapporte spécifiquement l'adoption de l'Infrastructure as Code :
+  - 89 % des organisations interrogées ont adopté l'IaC.
+  - 68 % travaillent dans des environnements multicloud.
+  - Terraform reste la solution IaC dominante.
+  - Seulement 6 % ont entièrement codifié leur infrastructure.
+- [State of Platform Engineering 2025 (RedHat)](https://regmedia.co.uk/2025/10/28/state_of_platform_engineering.pdf) étudie les organisations utilisant des solutions IaC :
+  - Terraform	20 %
+  - Ansible	17 %
+  - Puppet	13 %
+  - Chef	10 %
+  - Pulumi 7 %
+
+---
+
 
 ## 🔄 Gestion des versions
 
@@ -289,6 +304,23 @@ _L'association des pratiques DevOps et Agiles est si courante que ces deux conce
 
 - Micro-services ~= SaaS 🔄
   - <https://12factor.net/fr/> 🌐
+
+---
+
+## Uniformisation des outils et généricité
+
+L'un des objectifs majeurs du DevOps est d'**uniformiser au maximum la stack technique et les outils** utilisés à travers les différentes équipes.
+
+* **Objectif :** Capitaliser sur la généricité. En utilisant des standards communs (comme les conteneurs, les pipelines CI/CD standardisés ou l'Infrastructure as Code), on évite de réinventer la roue à chaque projet.
+
+---
+
+## Compromis de l'abstraction
+
+Mettre en place des pratiques DevOps implique d'**ajouter des couches d'abstraction** (scripts d'automatisation, templates, orchestration).
+
+* **Au démarrage :** Cet investissement initial représente une **perte de temps apparente** pour une seule application (le setup est plus lourd que de tout faire "à la main").
+* **À l'échelle :** Cet effort devient extrêmement rentable par la suite. Si le déploiement de la première application est long, le déploiement de la 10ème, de la 50ème ou des mises à jour continues devient **rapide, fiable et industrialisé**.
 
 ---
 

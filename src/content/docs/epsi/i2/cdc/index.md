@@ -11,9 +11,10 @@ icon: book
 ## Chapitres
 
 - [cdc](./cdc)
-- [kano](./kano)
-- [use-case](./use-case)
 - [exemples-cdc](./exemples-cdc)
 - [exo-pur-beurre](./exo-pur-beurre)
+- [use-case](./use-case)
 - [exos-cas-utilisation-cas-sequence](./exos-cas-utilisation-cas-sequence)
+- [kano-cours](./kano-cours)
+- [kano-exo](./kano-exo)
 - [projet-cdc](./projet-cdc)

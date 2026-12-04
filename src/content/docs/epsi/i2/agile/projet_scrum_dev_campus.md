@@ -3,7 +3,7 @@ title: Projet Scrum Campus TaskForce
 description: Projet Scrum Campus TaskForce
 type: projet
 sidebar:
-  order: 2
+  order: 3
 license: © 2026 Tom Avenel under 󰵫  BY-SA 4.0
 ---
 # Présentation du projet

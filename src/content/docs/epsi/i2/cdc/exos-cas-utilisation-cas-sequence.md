@@ -3,7 +3,7 @@ title: Exercices d'identification des besoins
 description: Exercices d'identification des besoins
 type: exo
 sidebar:
-  order: 6
+  order: 5
 ---
 # Analyse des besoins d'un vidéo club
 

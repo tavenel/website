@@ -11,4 +11,5 @@ icon: book
 ## Chapitres
 
 - [comparaison-methodes-agiles](./comparaison-methodes-agiles)
+- [atelier_story_mapping](./atelier_story_mapping)
 - [projet_scrum_dev_campus](./projet_scrum_dev_campus)

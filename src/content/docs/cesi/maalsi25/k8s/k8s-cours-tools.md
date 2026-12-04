@@ -3,7 +3,7 @@ title: Outils externes
 description: Outils externes
 type: cours
 sidebar:
-  order: 9
+  order: 8
 tags:
 - docker
 - kubernetes

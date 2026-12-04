@@ -3,7 +3,7 @@ title: 🧪 Débug dans Kubernetes
 description: 🧪 Débug dans Kubernetes
 type: cours
 sidebar:
-  order: 12
+  order: 11
 tags:
 - docker
 - kubernetes

@@ -3,7 +3,7 @@ title: Séquence des opérations
 description: Séquence des opérations
 type: cours
 sidebar:
-  order: 11
+  order: 10
 tags:
 - kubernetes
 license: © 2026 Tom Avenel under 󰵫  BY-SA 4.0
