@@ -440,12 +440,6 @@ Exemples de `cgroups` classiques : 🏗️
 
 ---
 
-## 🛠️ Commandes de base de Docker®
-
-Voir la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
-
----
-
 ## 💾 Persistance des données
 
 - Les **conteneurs sont éphémères** ⚠️
@@ -572,12 +566,6 @@ docker volume create --name mon_volume
 docker run -v mon_volume:/pont_de_montage_conteneur_1 conteneur_image
 docker run -v mon_volume:/pont_de_montage_conteneur_2 conteneur_image
 ```
-
----
-
-### 📦 Utilisation des volumes depuis les commandes Docker®
-
-Voir la section sur les volumes de la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet). 🔗
 
 ---
 
@@ -741,13 +729,6 @@ Un driver overlay nécessite un orchestrateur de conteneurs comme `Docker Swarm`
 | `overlay` | Clusters / Swarm            |
 | `macvlan`  | IP du réseau physique       |
 | `ipvlan`  | Partage de l'adresse MAC       |
-
----
-
-### 🛠️ Configuration du réseau depuis les commandes Docker®
-
-- Voir la section sur le réseau de la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
-- Voir la documentation officielle : <https://docs.docker.com/engine/network/drivers/> 🔗
 
 ---
 
@@ -915,12 +896,6 @@ S2L2 --> FS
 
 ---
 
-### 🛠️ Instructions standards Dockerfile
-
-Voir la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
-
----
-
 ## BuildKit et `buildx`
 
 - **BuildKit** : nouveau moteur moderne de build d'images Docker :
@@ -1018,12 +993,6 @@ En pratique, on utilise Docker pour séparer à la fois :
 
 > Google, 2014 : 2 milliards de conteneurs lancés par semaine 📊
 > En 2025, 92% des entreprises de l'IT utilisent _Docker_ (d'après : <https://www.docker.com/blog/2025-docker-state-of-app-dev/> ).
-
----
-
-## 🛠️ Commandes de base de Docker compose®
-
-Voir la [cheatsheet sur Docker®](https://www.avenel.pro/docker/cheatsheet) 🔗
 
 ---
 
