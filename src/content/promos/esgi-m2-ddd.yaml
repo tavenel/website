@@ -15,7 +15,7 @@ details:
 next:
 chapters:
   - ddd/cours/cours-ddd
-  - ddd/cours/cours-tactiques
+  - ddd/cours/cours-ddd-tactiques
   - ddd/cours/team-topologies
   - ddd/cours/cours-bdd
   - architecture-logicielle/cours-hexagonal
