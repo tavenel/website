@@ -292,6 +292,38 @@ docker exec -it <container> bash
 
 ---
 
+### Image vs conteneur
+
+La distinction entre une **image** et un **conteneur** peut être comparée à celle entre un **installeur de logiciel** et un **programme en cours d'exécution**.
+
+Une image Docker est un **package contenant tout le nécessaire pour exécuter une application** :
+
+- Le code de l'application (par exemple, un backend).
+- Le runtime (Node.js, Python, Java…).
+- Les dépendances et bibliothèques.
+- La configuration et les instructions de démarrage.
+
+C'est comparable à un installeur (`.deb`, `.rpm`, `.exe`) : il contient les éléments nécessaires pour installer un logiciel.
+
+**Une image est un modèle statique : elle ne s'exécute pas.**
+
+---
+
+Un conteneur est une **instance d'une image Docker en cours d'exécution**.
+
+C'est comparable au programme que l'on lance après son installation.
+
+- Il utilise les fichiers et dépendances de l'image.
+- Il possède son propre environnement d'exécution.
+- Il dispose de son propre système de fichiers ("copie" inscriptible du contenu de l'image).
+- Il peut être démarré, arrêté, supprimé ou recréé.
+
+**Un conteneur est une instance isolée et exécutable d'une image.**
+
+Une même image peut servir à créer plusieurs conteneurs indépendants.
+
+---
+
 ### Layers
 
 - Une image est construite en **couches successives**, généralement définies dans un **Dockerfile**.
