@@ -27,7 +27,7 @@ Avec la généralisation de **Docker** et des conteneurs, il est devenu simple d
 - découverte de services et réseau interne
 - gestion de la configuration et des secrets
 
-Kubernetes apporte une **couche d'abstraction** au-dessus de l'infrastructure pour résoudre ces problématiques.
+Kubernetes apporte une **couche d'abstraction** au-dessus de l'infrastructure pour résoudre ces problématiques : automatisation de déploiement, gestion et mise à l'échelle des applications conteneurisées, orchestration et répartition des ressources, supervision, …
 
 ---
 
@@ -43,6 +43,8 @@ Kubernetes apporte une **couche d'abstraction** au-dessus de l'infrastructure po
   - stratégie de mise à jour
 - Un **Service** fournit une **adresse réseau stable** pour accéder aux Pods, même s'ils sont recréés.
 - Kubernetes fonctionne sur le principe de **l'état désiré** (_desired state_), par ex _3 instances du backend_, et Kubernetes s'occupe d'y parvenir et de le maintenir (_réconciliation_).
+
+En standardisant la manière dont les applications sont déployées et exploitées, Kubernetes facilite la portabilité entre infrastructures (on-premise, cloud ou hybride), améliore la résilience des services et permet de construire des architectures distribuées évolutives. Il constitue ainsi une brique fondamentale des infrastructures modernes, autour de laquelle s'articulent de nombreux outils de l'écosystème DevOps et cloud-native (Helm, Prometheus, Argo CD, Istio, etc.).
 
 ---
 
