@@ -123,14 +123,13 @@ Le cycle de vie DevOps est un cycle continu allant des étapes de planification 
   - Terraform reste la solution IaC dominante.
   - Seulement 6 % ont entièrement codifié leur infrastructure.
 - [State of Platform Engineering 2025 (RedHat)](https://regmedia.co.uk/2025/10/28/state_of_platform_engineering.pdf) étudie les organisations utilisant des solutions IaC :
-  - Terraform	20 %
-  - Ansible	17 %
-  - Puppet	13 %
-  - Chef	10 %
+  - Terraform 20 %
+  - Ansible 17 %
+  - Puppet 13 %
+  - Chef 10 %
   - Pulumi 7 %
 
 ---
-
 
 ## 🔄 Gestion des versions
 
@@ -266,6 +265,54 @@ Exemples de requêtes :
 
 ---
 
+## Contraintes de développement
+
+### Indépendance et découplage des services
+
+Chaque service doit idéalement :
+
+- Avoir une responsabilité clairement définie.
+- Pouvoir fonctionner indépendamment des autres services.
+- Exposer une interface de communication documentée (API REST, gRPC, messages, etc.).
+- Pouvoir être développé, testé et déployé sans nécessiter systématiquement de modifier les autres services.
+- Ne pas dépendre de l'implémentation interne des autres composants.
+
+Pour faciliter l'orchestration des composants, on préfère mettre la contrainte de dépendance sur le code applicatif plutôt que sur une dépendance de déploiement.
+
+---
+
+### Gestion des erreurs et résilience
+
+- Dans une architecture distribuée, les services peuvent être indisponibles indépendamment les uns des autres.
+- Le développement doit donc anticiper les défaillances :
+
+| Mécanisme | Objectif |
+| ----------- | ---------- |
+| Timeout | Éviter d'attendre indéfiniment une réponse |
+| Retry | Réessayer une opération temporairement échouée |
+| Circuit breaker | Éviter de solliciter un service indisponible |
+| Health check | Vérifier l'état d'un service |
+| Fallback | Fournir un comportement alternatif |
+| Idempotence | Éviter les effets indésirables lors des répétitions |
+
+Exemple : si le service de paiement est indisponible, le service de commande ne doit pas rester bloqué indéfiniment.
+Il peut enregistrer la commande dans un état « paiement en attente » et reprendre le traitement ultérieurement.
+
+---
+
+### Externalisation de la configuration
+
+- Le code applicatif ne doit pas contenir de paramètres spécifiques à un environnement.
+- Il faut distinguer :
+  - Le code : logique métier et fonctionnement de l'application.
+  - La configuration : URL des services, ports, paramètres, options.
+  - Les secrets : mots de passe, clés API, certificats, tokens.
+- Les valeurs doivent pouvoir être modifiées sans reconstruire l'application.
+
+Bonnes pratiques : variables d'environnement, fichiers de configuration externalisés, gestionnaire de secrets (Vault, SOPS, etc.).
+
+---
+
 ## 💥 Chaos Engineering
 
 - Idée : "casser" les systèmes volontairement pour tester l'observabilité et la reprise sur erreur 💥
@@ -312,7 +359,7 @@ _L'association des pratiques DevOps et Agiles est si courante que ces deux conce
 
 L'un des objectifs majeurs du DevOps est d'**uniformiser au maximum la stack technique et les outils** utilisés à travers les différentes équipes.
 
-* **Objectif :** Capitaliser sur la généricité. En utilisant des standards communs (comme les conteneurs, les pipelines CI/CD standardisés ou l'Infrastructure as Code), on évite de réinventer la roue à chaque projet.
+- **Objectif :** Capitaliser sur la généricité. En utilisant des standards communs (comme les conteneurs, les pipelines CI/CD standardisés ou l'Infrastructure as Code), on évite de réinventer la roue à chaque projet.
 
 ---
 
@@ -320,8 +367,8 @@ L'un des objectifs majeurs du DevOps est d'**uniformiser au maximum la stack tec
 
 Mettre en place des pratiques DevOps implique d'**ajouter des couches d'abstraction** (scripts d'automatisation, templates, orchestration).
 
-* **Au démarrage :** Cet investissement initial représente une **perte de temps apparente** pour une seule application (le setup est plus lourd que de tout faire "à la main").
-* **À l'échelle :** Cet effort devient extrêmement rentable par la suite. Si le déploiement de la première application est long, le déploiement de la 10ème, de la 50ème ou des mises à jour continues devient **rapide, fiable et industrialisé**.
+- **Au démarrage :** Cet investissement initial représente une **perte de temps apparente** pour une seule application (le setup est plus lourd que de tout faire "à la main").
+- **À l'échelle :** Cet effort devient extrêmement rentable par la suite. Si le déploiement de la première application est long, le déploiement de la 10ème, de la 50ème ou des mises à jour continues devient **rapide, fiable et industrialisé**.
 
 ---
 
