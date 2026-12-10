@@ -65,6 +65,26 @@ mindmap
 
 ---
 
+## De Git à la CI/CD
+
+En utilisant Git, vous savez :
+
+- versionner du code ;
+- travailler en branches ;
+- fusionner via des merge/pull requests.
+
+La CI/CD ajoute une question : **que se passe-t-il automatiquement quand le code change ?**
+
+```text
+git push  →  ???  →  code testé, validé, parfois déployé
+```
+
+La CI/CD remplit ce « ??? » par une **automatisation** déclenchée par les événements Git (push, merge request, tag).
+
+La CI/CD ne remplace pas Git : elle s'y branche. Chaque déclenchement de pipeline part d'un commit précis.
+
+---
+
 ## 🔄 Intégration continue
 
 > Ensemble de pratiques consistant à vérifier que chaque modification du code source ne produit pas de régression 🔄
@@ -75,100 +95,51 @@ mindmap
 
 ---
 
+## Qu'est-ce que l'intégration continue (CI) ?
+
+L'**intégration continue** consiste donc à intégrer fréquemment les modifications de code dans une branche partagée, en validant automatiquement chaque intégration.
+
+Principe :
+
+1. un développeur pousse du code ;
+2. un système automatique récupère ce code ;
+3. il le **compile** (build) ;
+4. il exécute les **tests** ;
+5. il signale immédiatement les erreurs.
+
+Objectif : détecter les problèmes **au plus tôt**, quand ils sont encore peu coûteux à corriger.
+
+![Liste des pipelines](@assets/gitlab/pipeline-list.png)
+
+---
+
 ## 🔄 Shift Left
 
 La CI se positionne dans une stratégie **Shift Left** : 🔄
 
 - Pratique qui consiste à intégrer les tests et la gestion des connaissances dans les étapes initiales du développement logiciel (plutôt que tardivement dans le processus de production). 🔄
-- Objectif : détecter et corriger les bugs et les erreurs dès les premières étapes du développement 🐛
+- Objectif : détecter et corriger les bugs et les erreurs (notamment d'intégration) dès les premières étapes du développement 🐛
 
 ---
 
-## 🌟 Avantages
+## Livraison ou déploiement continus (CD)
 
----
+Le sigle **CD** recouvre deux notions proches mais distinctes.
 
-### 🔄 Feedback loop réduite
+| Terme | Signification | Décision de mise en production |
+|-------|---------------|--------------------------------|
+| **Continuous Delivery** (livraison continue) | Le code est toujours prêt à être déployé. | Manuelle (un humain clique) |
+| **Continuous Deployment** (déploiement continu) | Chaque changement validé est déployé automatiquement. | Automatique |
 
-- Spécifications ✅
-  - Les spécifications sont validées plus tôt ✅
-- Build 🏗️
-  - Le build est testé plus tôt ✅
-- Erreurs ❌
-  - Les erreurs sont détectées plus tôt ❌
-- Intégration 🔄
-  - L'intégration est testée plus tôt 🔄
-
----
-
-### 🤝 Facilite le travail collaboratif
-
-Les changements concurrents sont validés contre une éventuelle régression 🔄
-
----
-
-## ❌Inconvénients de l'intégration continue
-
----
-
-- Demande de grosses ressources humaines à la mise en place et matérielles à l'usage 💼
-  - Mais le gain est souvent vite compensé par les erreurs en moins à corriger ! ✅
-- Peut être compliqué sur de gros changements : la CI nécessite d'intégrer souvent les changements sur le serveur… 🔄
-  - … ce qui peut aussi être un avantage pour vérifier tôt la compatibilité ! ✅
-- Peu adapté à certains environnements où les spécifications changent souvent (Proof of Concept, Recherche, ...) ⚠️
-
----
-
-- Respecter une méthodologie stricte d'intégration continue demande beaucoup de rigueur 📏
-  - Il peut être nécessaire de vérifier le respect de ces méthodes, manuellement ou automatiquement 🔍
-- Le principal défaut est souvent humain ! 👥
-
----
-
-# 🔄 Pipelines d'intégration continue
-
----
-
-## 📌 Définition
-
-- Un pipeline d'intégration est une définition formelle du **processus** à suivre pour **intégrer** des changements. 📌
-- Il est souvent représenté de manière graphique par un **schéma d'enchaînement d'actions**. 📊
-- Ces pipelines peuvent être exécutés manuellement, mais ils seront aussi la référence utilisée pour l'automatisation et l'orchestration de l'intégration continue. 🔄
-
----
-
-### Exemple simpliste de pipeline
-
-```mermaid
----
-title: Un pipeline CI/CD
----
-
-graph LR
-  subgraph Intégration continue
-    Source-->Build-->Test
-  end
-
-  subgraph Déploiement continu
-    Test-->Deploy
-  end
-```
-
----
-
-On pourra utiliser plusieurs profils (_pipelines_) d'intégration suivant les changements à intégrer et les ressources disponibles, par exemple :
-
-- `Daily` pour chaque intégration : tests unitaires uniquement
-- `Nightly` chaque soir : tests de fonctionnalités non parallélisables
-- `Weekly` chaque semaine : `staging` (copie environnement de production) pour scénarios complexes de tests de performances
+- Le mouvement DevOps favorise de plus en plus un processus opérationnel entièrement automatisé. 🏗️
+- La CI devient une vérification entièrement automatisée dans le pipeline de déploiement. 🔄
+- Si succès : l'artéfact généré est déployé automatiquement en production. 🏗️
+- Cependant la plupart des équipes pratiquent la **livraison continue** (CD = Delivery) et réservent le déploiement automatique aux environnements de test ou de pré-production.
 
 ---
 
 :::tip
-
-- On pourra répliquer certains éléments de la boucle d'intégration continue sur l'environnement du développeur pour améliorer les temps de réponse.
-- Cela ne dispense pas de reproduire ces étapes sur le serveur d'intégration (environnement neutre).
-
+Cette méthode opérationnelle est très efficace car elle est entièrement automatisée. Cependant, il est nécessaire de pouvoir agir très rapidement sur la production pour pouvoir fixer d'éventuels problèmes non détectés par le processus automatique. En pratique, on mitige le risque soit dans la CI (étapes manuelles, vérifications fortes, …) soit dans la CD (modèles de déploiements continus n'impactant pas tous les clients par ex).
 :::
 
 ---
@@ -177,52 +148,17 @@ On pourra utiliser plusieurs profils (_pipelines_) d'intégration suivant les ch
 
 Les pipelines d'intégration continue sont fortement liés aux workflows de gestion du code source qui conditionnent les process de développement.
 
-:::note
-Voir le [cours sur le gestionnaire de versions Git](/git/).
-:::
+### Pull-request ou merge-request
 
----
-
-### Pull-request
-
-- Popularisé par `GitHub®`, la `pull-request` ou `merge-request` est aujourd'hui largement répandue en gestion de projet.
-- En théorie, simple demande de relecture de code avant l'intégration (`merge`) d'une branche dans une autre.
-- En pratique : permet de prévenir l'équipe de la fin d'une partie du produit et engage le processus d'intégration, par exemple un pipeline d'intégration continue
-
----
-
-### Process de pull-request
-
-Étape optionnelle avant d'intégrer la branche de fonctionnalité au `main` du dépôt central :
-
-1. `push` de la branche de `dev` dans le dépôt central
-2. Validation des changements avant fusion : `pull-request`
-3. Fusion dans `main` dans le dépôt central
-
----
-
-- C'est généralement le point de départ du pipeline d'intégration continue.
-- Sert de discussion avant l'intégration de changements : revue de code, vérification de la qualité, process administratifs, ...
+- Processus d'analyse (revue de code) avant l'intégration (`merge`) d'une branche temporaire dans un branche stable sur le dépôt central.
 - Approuvée manuellement par les développeurs ou automatiquement en fonction de critères qualité.
-
----
-
-### Qualité du commit vs qualité de la pull-request
 
 Il existe 2 grands schémas de lancement de pipeline d'intégration continue (et beaucoup de modèles mélangeant un peu de ces deux schémas) :
 
 - Pour chaque commit : à privilégier pour les branches stables du projet, où chaque commit est critique : `master`, ...
 - Au moment d'une pull-request : à privilégier pour les branches de travail instables : fonctionnalité, correction de bug, ...
-
----
-
-### Qualité liée au commit
-
-- Les interfaces de gestion de projets hébergés (`Github®`, `Bitbucket`, `Gitlab`, ...) peuvent parfois laisser croire que l'intégration continue a été réalisée sur la pull-request…
-- …mais la référence utilisée est **toujours un commit** (celui qui sera utilisé pour le merge de la branche).
+- `Github®`, `Bitbucket`, `Gitlab`, ... peuvent parfois laisser croire que l'intégration continue a été réalisée sur la pull-request mais la référence utilisée est **toujours un commit** (celui qui sera utilisé pour le merge de la branche).
 - `qualité de la pull request == qualité du commit de référence de la branche à intégrer`
-
----
 
 ```mermaid
 ---
@@ -245,152 +181,88 @@ graph LR
 
 ---
 
-# 📌 Grands principes de l'intégration continue
+## 🔄 Pipelines d'intégration continue
 
-- Centralisation du code 💾
-- Commit réguliers 🔄
-- Automatisation des build 🤖
-- Compilations auto-testantes 🧪
-
----
-
-## 💾 Centralisation du code : le gestionnaire de versions
-
-- Segmente les modifications du code source en `commits` et les identifie par des ID de commit. 🏷️
-- Garantit l'intégrité : permet le partage fiable des modifications entre tous les développeurs. 🔄
-- Référence du contrôle qualité : toute métrique d'intégration continue est faite contre un commit. 🔍
-
----
-
-Exemples : `git`, `mercurial`, `svn` et leurs serveurs hébergés : `github`, `bitbucket`, `gitlab`, ... 🌐
-Certains gestionnaires de versions permettent d'isoler du tronc commun les modifications dont la qualité n'est pas encore suffisante : branches `git`, ... 🌿
-
----
-
-## 🔄 Commit réguliers
-
-- But intégration continue : réduire au maximum le temps de feedback. ⏳
-  - Intégrer les plus petits changements possibles. 🔄
-  - Intégrer le plus souvent possible. 🔄
-- En principe : intégration continue si `> 1 intégration (commit) par jour`. 📅
-
----
-
-## 🤖 Automatisation des build
-
-- Nécessaire pour une analyse et validation automatique de la qualité : ✅
-- Pas d'intervention manuelle sur l'intégration continue. ❌
-- Mais processus manuel possible, par exemple si changements critiques et concurrents entre 2 développeurs. 👥
-  - Ces intégrations manuelles sont à exécuter **avant** l'intégration continue - qui validera donc l'ensemble de ces changements ✅
-
----
-
-## 🧪 Compilations auto-testantes
-
-- Les outils de build permettent l'exécution de certains outils d'intégration continue : tests, vérification syntaxique, … directement durant la phase de build 🛠️
-- Permet d'exécuter le même outil avec la même configuration à toutes les étapes du pipeline d'intégration : machine personnelle, serveur d'intégration, … 🖥️
-- Une modification du code source ne passant pas l'étape de compilation est en général immédiatement rejetée et la boucle d'intégration continue s'arrête. ❌
-
----
-
-Lancement de l'outil automatiquement par l'outil de build : pas de programme externe et pas d'oubli de lancer l'outil. 🔄
-Ex : `gradle build` ou `mvn package` intègrent par défaut l'exécution des tests unitaires. 🧪
-
----
+- Définition formelle du **processus** à suivre pour **intégrer** des changements. 📌
+- Il est souvent représenté de manière graphique par un **schéma d'enchaînement d'actions**. 📊
+- Automatisé même si des étapes manuelles sont possibles.
+- Chaque étape valide la précédente. Si une étape échoue, le pipeline s'arrête : le code défectueux ne progresse pas.
 
 ```mermaid
 ---
-title: Processus d'intégration continue.
+title: Un pipeline CI/CD
 ---
-flowchart TD
-    subgraph DevMachine["Machine du développeur"]
-        CompileUnitTests["Compilation et tests unitaires"]
-        CommitChanges["Intégration des changements dans le dépôt de code"]
-        CompileUnitTests --> CommitChanges
-    end
 
-    subgraph CI_Server["Serveur d'intégration continue"]
-        CompileProdCode["Compilation code de production"]
-        DisplayResults["Affichage des résultats"]
-        CommitChanges --> CompileProdCode
-        CompileProdCode --> DisplayResults
-    end
+graph LR
+  subgraph Intégration continue
+    Source-->Build-->Test
+  end
+
+  subgraph Déploiement continu
+    Package-->Deploy-->Production
+  end
 ```
 
-<div class="caption">Exemple de processus d'intégration continue</div>
-
----
-
-## 🏗️ Déploiement continu (_Continuous Deployment_)
-
-- Le mouvement DevOps favorise de plus en plus un processus opérationnel entièrement automatisé. 🏗️
-- La CI devient une vérification entièrement automatisée dans le pipeline de déploiement. 🔄
-- Si succès : l'artéfact généré est déployé automatiquement en production. 🏗️
-
----
+![GitLab.com — exemple d'enchaînement de jobs](@assets/gitlab/pipeline-jobs.png)
 
 :::tip
-Cette méthode opérationnelle est très efficace car elle est entièrement automatisée. Cependant, il est nécessaire de pouvoir agir très rapidement sur la production pour pouvoir fixer d'éventuels problèmes non détectés par le processus automatique.
+On pourra utiliser plusieurs profils (_pipelines_) d'intégration suivant les changements à intégrer et les ressources disponibles, par exemple :
+
+- `Daily` pour chaque intégration : tests unitaires uniquement
+- `Nightly` chaque soir : tests de fonctionnalités non parallélisables
+- `Weekly` chaque semaine : `staging` (copie environnement de production) pour scénarios complexes de tests de performances
+
+- On pourra aussi répliquer certains éléments de la boucle d'intégration continue sur l'environnement du développeur pour améliorer les temps de réponse.
+- Cela ne dispense pas de reproduire ces étapes sur le serveur d'intégration (environnement neutre).
+
 :::
 
 ---
 
-## 🏗️ Livraison continue (_Continuous Delivery_)
+### Vocabulaire
 
-En pratique, on ajoute souvent une étape de validation manuelle avant le déploiement en production : on effectue alors uniquement la livraison dans un environnement d'intégration / pré-production. Ce modèle s'appelle la livraison continue (_continuous delivery_) et est souvent le terme abrégé par `CD` dans la `CI/CD`. 🏗️
+| Terme | Définition | Analogie |
+| ------- | ------------ | ---------- |
+| **Pipeline** | Ensemble complet des étapes automatisées | Une chaîne de montage |
+| **Étape / Stage** | Groupe logique d'actions | Un poste de travail |
+| **Job / Tâche** | Unité d'exécution élémentaire | Une opération |
+| **Build** | Compilation / préparation de l'application | Assemblage |
+| **Test** | Vérification automatique du comportement | Contrôle qualité |
+| **Artefact** | Fichier produit par une étape (binaire, rapport…) | Pièce produite |
+| **Déploiement** | Mise à disposition de l'application sur un environnement | Expédition |
+| **Agent / Runner** | Machine qui exécute les tâches | Un ouvrier |
 
----
+Le vocabulaire varie légèrement selon les outils (GitLab CI, GitHub Actions, Jenkins…), mais les concepts sont identiques
 
-## 📌 Méthodologies et gestion de projet
+### Fichier de pipeline
 
----
+- La configuration du pipeline est généralement codée (Infrastructure-as-Code) par un fichier de configuration en Yaml.
+- Indépendamment de l'outil, un pipeline typique ressemble à :
 
-### 🧩 Découpage en composants
+```text
+stage "build"
+    compiler le code
+    produire un artefact
 
-- Permet une exigence qualité différente pour chaque composant. 🛠️
-- Facilite la non régression en testant les composants isolément. 🔄
-- Permet d'identifier des zones de haute qualité vs des zones à améliorer. 📊
+stage "test"
+    exécuter les tests unitaires
+    exécuter les tests d'intégration
 
----
+stage "package"
+    créer un livrable (archive, image, paquet)
 
-### 🔄 Développement itératif
-
-- L'intégration a lieu bien plus tôt dans la phase de développement. 🔄
-- Les itérations facilitent l'acceptation ou le rejet des changements. 🔄
-- Très compatible avec les méthodes agiles. 🔄
-
----
-
-### 🤝 Responsabilité partagée
-
-- L'intégration continue peut être mise en place à tous les niveaux du pipeline d'intégration : 🔄
-  - Chez les développeurs (IDE) 💻
-  - Chez les opérationnels (serveur d'intégration) 🏗️
-
----
-
-## Actionnabilité
-
-- Besoin d'**actionnabilité** après erreur dans le pipeline
-- Définir la **gouvernance** : qui est responsable de quoi ?
-- Sinon : plus de confiance dans la CI/CD
-
----
-
-| Catégorie            | Fréquence de Déploiement (vitesse) | Délai d'exécution des modifications (vitesse) | Temps moyen pour restorer (stabilité) | Taux d'erreurs lors de changements (stabilité) |
-|--------------------|---------------------|---------------------|----------------------|--------------------|
-| Elite performers    | > 1/jour (à la demande) | < 1 jour            | < 1 heure           | 0 - 15%            |
-| High performers    | 1/jour - 1/semaine  | 1/jour - 1/semaine | < 1 jour            | 0 - 15%            |
-| Medium performers  | 1/semaine - 1/mois  | 1/semaine - 1/mois  | < 1 jour            | 0 - 15%            |
-| Low performers     | 1/mois - 1/6 mois   | 1/mois - 1/6 mois   | 1 semaine - 1 mois  | 46 - 60%           |
+stage "deploy"
+    déployer sur l'environnement de test
+    (optionnel) déployer en production après validation
+```
 
 ---
 
 ## Promotion Pipelines
 
-- _Promotion Pipelines_ : Passage d'un environnement de test -> staging -> … -> prod
+- La CD s'appuie sur des **environnements** successifs : _Développement_, _Test / Recette_, _Staging / Pré-production_, _Production_
+- _Promotion Pipelines_ : Passage d'un environnement à l'autre pour faire progresser un changement du moins critique au plus critique, en gagnant en confiance avant d'atteindre la production.
 - Configuration des **différents environnements** : utiliser des **fichiers / répertoires** dédiés (~pas de branches Git par environnement~)
-- Valeurs **par défaut** : **production** (évite d'envoyer des conf de dev en prod)
 
 :::note
 
@@ -467,7 +339,49 @@ flowchart
 
 ---
 
-# Ressources
+## Actionnabilité
+
+- Besoin d'**actionnabilité** après erreur dans le pipeline
+- Définir la **gouvernance** : qui est responsable de quoi ?
+- Sinon : plus de confiance dans la CI/CD
+
+---
+
+## Pourquoi adopter la CI/CD ?
+
+### Bénéfices
+
+- **Retour rapide** : les erreurs sont détectées en quelques minutes.
+- **Qualité** : chaque changement est testé systématiquement.
+- **Reproductibilité** : les builds et déploiements suivent toujours le même processus.
+- **Réduction du risque** : petites livraisons fréquentes plutôt que de grosses livraisons rares.
+- **Traçabilité** : chaque déploiement est lié à un commit précis.
+- **Collaboration** : la branche partagée reste toujours dans un état sain.
+
+### Prérequis et bonnes pratiques
+
+- Un **dépôt Git** avec une stratégie de branches claire.
+- Des **tests automatisés** (au moins quelques-uns pour commencer).
+- Des **builds reproductibles** (mêmes outils, mêmes versions).
+- Des **petits commits fréquents** plutôt que de grosses fusions tardives.
+- Ne **jamais stocker de secret** en clair dans le dépôt.
+
+**La CI/CD amplifie les pratiques existantes**. Sans tests ni discipline de branches, elle automatise surtout… la propagation des erreurs.
+
+---
+
+## Métriques de performance
+
+| Catégorie            | Fréquence de Déploiement (vitesse) | Délai d'exécution des modifications (vitesse) | Temps moyen pour restorer (stabilité) | Taux d'erreurs lors de changements (stabilité) |
+|--------------------|---------------------|---------------------|----------------------|--------------------|
+| Elite performers    | > 1/jour (à la demande) | < 1 jour            | < 1 heure           | 0 - 15%            |
+| High performers    | 1/jour - 1/semaine  | 1/jour - 1/semaine | < 1 jour            | 0 - 15%            |
+| Medium performers  | 1/semaine - 1/mois  | 1/semaine - 1/mois  | < 1 jour            | 0 - 15%            |
+| Low performers     | 1/mois - 1/6 mois   | 1/mois - 1/6 mois   | 1 semaine - 1 mois  | 46 - 60%           |
+
+---
+
+## Ressources
 
 - Le site de référence de [Martin Fowler sur l'intégration continue](https://martinfowler.com/delivery.html)
 - La [traduction en français du site précédent](https://skalp.developpez.com/traductions/martin-fowler-integration-continue/)
@@ -481,5 +395,3 @@ flowchart
 - 🚀 Pour aller plus loin : le [cours sur les pratiques DevOps](/devops).
 
 [gist-jenkins-pipeline-yaml]: https://gist.github.com/jonico/e205b16cf07451b2f475543cf1541e70
-
----
